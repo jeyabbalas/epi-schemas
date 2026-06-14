@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/cohort_metadata/categories/aj_ancestry.json",
+  "title": "COHORT_METADATA — AJ Ancestry",
+  "description": "How the cohort determined the Ashkenazi Jewish ancestry variable.",
+  "type": "object",
+  "properties": {
+    "ajancestry_def": {
+      "title": "How the AJ ancestry variable was determined",
+      "$comment": "Source coding: 1 - Question specifically asks about ancestry; 2 - Question about religion only. No missing code defined in source.",
+      "oneOf": [
+        { "const": 1, "title": "Question specifically asks about ancestry" },
+        { "const": 2, "title": "Question about religion only" }
+      ]
+    }
+  },
+  "required": [
+    "ajancestry_def"
+  ]
+}

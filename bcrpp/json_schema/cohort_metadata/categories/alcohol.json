@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/cohort_metadata/categories/alcohol.json",
+  "title": "COHORT_METADATA — Alcohol",
+  "description": "How the cohort defined an alcohol drinker (drives interpretation of CORE.alcohol_status).",
+  "type": "object",
+  "properties": {
+    "alcohol_def": {
+      "title": "Definition for alcohol drinker",
+      "$comment": "SOURCE DEFECT: the dictionary lists the code '4' TWICE (4 - >3 drinks per week; 4 - At least one drink/day) and skips '5', jumping to '6 - Other'. The literal valid codes are therefore {1,2,3,4,6}; code 4 is overloaded (two definitions) and 5 does not exist. Encoded verbatim to avoid mis-validating real data — confirm the intended numbering with the data manager. Source coding: 1 - At least one drink per week (average); 2 - At least two drinks per week; 3 - At least three drinks per week; 4 - >3 drinks per week / At least one drink/day [overloaded]; 6 - Other (please provide text).",
+      "oneOf": [
+        { "const": 1, "title": "At least one drink per week (average)" },
+        { "const": 2, "title": "At least two drinks per week" },
+        { "const": 3, "title": "At least three drinks per week" },
+        { "const": 4, "title": ">3 drinks per week / at least one drink per day (overloaded code in source)" },
+        { "const": 6, "title": "Other (see alcohol_def_other)" }
+      ]
+    },
+    "alcohol_def_other": {
+      "type": "string",
+      "title": "Definition for alcohol drinker, text",
+      "description": "Free text; provide when alcohol_def = 6 (Other)."
+    }
+  },
+  "required": [
+    "alcohol_def",
+    "alcohol_def_other"
+  ]
+}

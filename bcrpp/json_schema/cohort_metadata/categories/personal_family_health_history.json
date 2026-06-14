@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/cohort_metadata/categories/personal_family_health_history.json",
+  "title": "COHORT_METADATA — Personal and Family Health History",
+  "description": "How the cohort defined the family-history variable.",
+  "type": "object",
+  "properties": {
+    "fhx_def": {
+      "title": "Which relatives were included in the family history variable",
+      "$comment": "Source coding: 1 - Mothers and sisters; 2 - Mothers, sisters, daughters; 3 - Includes males; 777 - NA (did not record fam hx); 888 - Missing/Unknown.",
+      "oneOf": [
+        { "const": 1, "title": "Mothers and sisters" },
+        { "const": 2, "title": "Mothers, sisters, daughters" },
+        { "const": 3, "title": "Includes males" },
+        { "const": 777, "title": "NA (did not record family history)" },
+        { "$ref": "../../common/defs.json#/$defs/missing3" }
+      ]
+    }
+  },
+  "required": [
+    "fhx_def"
+  ]
+}

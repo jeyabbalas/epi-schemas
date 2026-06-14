@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/cohort_metadata/categories/menopause_info.json",
+  "title": "COHORT_METADATA — Menopause Info",
+  "description": "How the cohort defined age of menopause and/or menopausal status.",
+  "type": "object",
+  "properties": {
+    "menoage_def": {
+      "title": "How age of menopause and/or menopausal status was defined",
+      "$comment": "Source coding: 1 - self-reported age; 2 - status reported at questionnaire; 3 - Not collected; assumed >50 years = postmenopausal, <50 years = premenopausal; 4 - Other. No missing code defined in source.",
+      "oneOf": [
+        { "const": 1, "title": "Self-reported age" },
+        { "const": 2, "title": "Status reported at questionnaire" },
+        { "const": 3, "title": "Not collected; assumed >50 = postmenopausal, <50 = premenopausal" },
+        { "const": 4, "title": "Other" }
+      ]
+    },
+    "menoage_other": {
+      "type": "string",
+      "title": "How age of menopause and/or menopausal status was defined, if 'other'",
+      "description": "Free text; provide when menoage_def = 4 (Other)."
+    }
+  },
+  "required": [
+    "menoage_def",
+    "menoage_other"
+  ]
+}

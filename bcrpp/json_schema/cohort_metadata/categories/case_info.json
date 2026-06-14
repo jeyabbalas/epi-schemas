@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/cohort_metadata/categories/case_info.json",
+  "title": "COHORT_METADATA — Case Info",
+  "description": "How the cohort defined second-primary identification and the dichotomous Ki67 measure (drives interpretation of INCIDENT_BREAST_CANCER fields).",
+  "type": "object",
+  "properties": {
+    "second_primary_def": {
+      "type": "string",
+      "title": "Definition for second primary",
+      "description": "Free text. Guideline used to identify 2nd primary cancers (vs. metastases), e.g. NCCN, SEER."
+    },
+    "ki67_cat_def": {
+      "title": "Definition for Ki67 dichotomous measure",
+      "$comment": "Source coding: 1 - Low: <=10%, High >10%; 2 - Low: <=14%, High >14%; 3 - Low: <=20%, High >20%; 4 - Other (provide text). No missing code defined in source.",
+      "oneOf": [
+        { "const": 1, "title": "Low: <=10%, High: >10%" },
+        { "const": 2, "title": "Low: <=14%, High: >14%" },
+        { "const": 3, "title": "Low: <=20%, High: >20%" },
+        { "const": 4, "title": "Other (see ki67_cat_def_other)" }
+      ]
+    },
+    "ki67_cat_def_other": {
+      "type": "string",
+      "title": "Definition for Ki67 dichotomous measure, text",
+      "description": "Free text; provide when ki67_cat_def = 4 (Other)."
+    }
+  },
+  "required": [
+    "second_primary_def",
+    "ki67_cat_def",
+    "ki67_cat_def_other"
+  ]
+}

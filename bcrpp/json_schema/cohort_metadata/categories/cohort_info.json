@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/cohort_metadata/categories/cohort_info.json",
+  "title": "COHORT_METADATA — Cohort Info",
+  "description": "Identification of the cohort/study. study_id is the two-digit code that prefixes subject_id in the data tables.",
+  "type": "object",
+  "properties": {
+    "study_id": {
+      "title": "Study ID",
+      "description": "Two-digit BCRPP study code (also the prefix of subject_id in the data tables).",
+      "$comment": "Source coding (Character): 01-BCFR, 02-BWHS, 03-CARET, 04-CLUE-II, 05-CSDLH, 06-CPS-II, 07-CPS-3, 08-CTS, 09-EPIC, 10-GSSFHS, 11-Janus, 12-MMHS, 13-MAC, 14-MCCS, 15-MEC, 16-NHS, 17-NHSII, 18-NYUWHS, 19-SIS, 20-SNMC, 21-VITAL, 22-WHI, 23-WHS, 24-WLH.",
+      "oneOf": [
+        { "const": "01", "title": "BCFR" },
+        { "const": "02", "title": "BWHS" },
+        { "const": "03", "title": "CARET" },
+        { "const": "04", "title": "CLUE-II" },
+        { "const": "05", "title": "CSDLH" },
+        { "const": "06", "title": "CPS-II" },
+        { "const": "07", "title": "CPS-3" },
+        { "const": "08", "title": "CTS" },
+        { "const": "09", "title": "EPIC" },
+        { "const": "10", "title": "GSSFHS" },
+        { "const": "11", "title": "Janus" },
+        { "const": "12", "title": "MMHS" },
+        { "const": "13", "title": "MAC" },
+        { "const": "14", "title": "MCCS" },
+        { "const": "15", "title": "MEC" },
+        { "const": "16", "title": "NHS" },
+        { "const": "17", "title": "NHSII" },
+        { "const": "18", "title": "NYUWHS" },
+        { "const": "19", "title": "SIS" },
+        { "const": "20", "title": "SNMC" },
+        { "const": "21", "title": "VITAL" },
+        { "const": "22", "title": "WHI" },
+        { "const": "23", "title": "WHS" },
+        { "const": "24", "title": "WLH" }
+      ]
+    },
+    "study_site": {
+      "title": "Country/site of the study",
+      "$comment": "Source label cell shows the placeholder 'CX'; the codes are countries. Source coding: 1-Australia, 2-Canada, 3-China, 4-Denmark, 5-Finland, 6-France, 7-Germany, 8-Greece, 9-Iran, 10-Italy, 11-Norway, 12-Singapore, 13-Spain, 14-Sweden, 15-The Netherlands, 16-United Kingdom [source 'United Kingdon'], 17-United States, 18-Japan, 888-Missing/Unknown.",
+      "oneOf": [
+        { "const": 1, "title": "Australia" },
+        { "const": 2, "title": "Canada" },
+        { "const": 3, "title": "China" },
+        { "const": 4, "title": "Denmark" },
+        { "const": 5, "title": "Finland" },
+        { "const": 6, "title": "France" },
+        { "const": 7, "title": "Germany" },
+        { "const": 8, "title": "Greece" },
+        { "const": 9, "title": "Iran" },
+        { "const": 10, "title": "Italy" },
+        { "const": 11, "title": "Norway" },
+        { "const": 12, "title": "Singapore" },
+        { "const": 13, "title": "Spain" },
+        { "const": 14, "title": "Sweden" },
+        { "const": 15, "title": "The Netherlands" },
+        { "const": 16, "title": "United Kingdom" },
+        { "const": 17, "title": "United States" },
+        { "const": 18, "title": "Japan" },
+        { "$ref": "../../common/defs.json#/$defs/missing3" }
+      ]
+    }
+  },
+  "required": [
+    "study_id",
+    "study_site"
+  ]
+}

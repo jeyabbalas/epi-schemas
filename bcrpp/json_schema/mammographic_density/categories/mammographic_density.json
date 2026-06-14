@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/mammographic_density/categories/mammographic_density.json",
+  "title": "MAMMOGRAPHIC_DENSITY — Mammographic density",
+  "description": "One mammogram / density assessment for a participant: acquisition context, software, and density measures.",
+  "type": "object",
+  "properties": {
+    "Mam_Qdate": {
+      "title": "Date mammogram questionnaire data collected",
+      "allOf": [
+        {
+          "$ref": "../../common/defs.json#/$defs/date_ddmmyyyy"
+        }
+      ],
+      "$comment": "Source coding: dd/mm/yyyy; 08/08/8000 - Missing/Unknown."
+    },
+    "MamYear": {
+      "title": "Year of mammogram",
+      "$comment": "Source coding: yyyy; 8888 - Missing/Unknown. Typed 'Date' in source but is a 4-digit calendar year.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1950,
+          "maximum": 2030,
+          "not": {
+            "enum": [
+              8888
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing4"
+        }
+      ]
+    },
+    "MamAge": {
+      "title": "Age at mammogram",
+      "$comment": "Source coding: Age in years; 888 - Missing/Unknown.",
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 100,
+          "not": {
+            "enum": [
+              888
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "MamBMI": {
+      "title": "BMI at time of mammogram",
+      "$comment": "Source coding: BMI in kg/m2; 888 - Missing/Unknown.",
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 80,
+          "not": {
+            "enum": [
+              888
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "MamMenoStat": {
+      "title": "Menopausal status at mammogram",
+      "$comment": "Source coding: 1 - Premenopausal; 2 - Postmenopausal; 3 - Perimenopausal; 888 - Missing/Unknown. NOTE: this 1=Pre/2=Post coding is INVERTED relative to CORE.meno_status (1=Post/2=Pre).",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Premenopausal"
+        },
+        {
+          "const": 2,
+          "title": "Postmenopausal"
+        },
+        {
+          "const": 3,
+          "title": "Perimenopausal"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "MamHRTCurrent": {
+      "title": "Current use of HRT (or within 6 months prior to mammogram)",
+      "$comment": "Source coding: 0 - No (or duration <3 mo); 1 - Yes (duration >3 mo); 888 - Missing/Unknown. NOTE: source label says 'within 6 months prior' while the code labels reference a 3-month duration.",
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "No (or duration <3 months)"
+        },
+        {
+          "const": 1,
+          "title": "Yes (duration >3 months)"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "MamType": {
+      "title": "Digital vs Analogue",
+      "$comment": "Source coding: 1 - Digital; 2 - Analogue; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Digital"
+        },
+        {
+          "const": 2,
+          "title": "Analogue"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "MamProcess": {
+      "title": "Raw ('For Processing') vs Processed ('For Presentation')",
+      "$comment": "Source coding: 1 - Raw; 2 - Processed; 777 - NA; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Raw (For Processing)"
+        },
+        {
+          "const": 2,
+          "title": "Processed (For Presentation)"
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "ThreshPkg": {
+      "title": "Thresholding package used",
+      "$comment": "Source coding: 1 - Cumulus; 2 - Other; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Cumulus"
+        },
+        {
+          "const": 2,
+          "title": "Other"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "ThreshPkg_detail": {
+      "type": "string",
+      "title": "Thresholding package used if 'other'",
+      "description": "Free text naming the thresholding package when ThreshPkg = 2 (Other).",
+      "$comment": "Source: Free text; 777 - NA; 888 - Missing/Unknown. Modeled as a string; the sentinels are expected as the reserved string tokens '777' / '888'. Confirm the export representation."
+    },
+    "VolDenSoftware": {
+      "title": "Volumetric density software used",
+      "$comment": "Source coding: 1 - Volpara; 2 - Quantra; 3 - SXA; 4 - Other; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Volpara"
+        },
+        {
+          "const": 2,
+          "title": "Quantra"
+        },
+        {
+          "const": 3,
+          "title": "SXA"
+        },
+        {
+          "const": 4,
+          "title": "Other"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "VolDenSoftware_detail": {
+      "type": "string",
+      "title": "Volumetric density software used if 'other'",
+      "description": "Free text naming the volumetric density software when VolDenSoftware = 4 (Other).",
+      "$comment": "Source: Free text; 777 - NA; 888 - Missing/Unknown. Modeled as a string; the sentinels are expected as the reserved string tokens '777' / '888'. Confirm the export representation."
+    },
+    "PDArea_A": {
+      "title": "Percent density (thresholding method, corresponding image)",
+      "$comment": "Source coding: 0-100 (numerical with decimals); 777 - NA; 888 - DK.",
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "not": {
+            "enum": [
+              777,
+              888
+            ]
+          }
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "DenArea_A": {
+      "title": "Absolute dense area (cm2)",
+      "$comment": "Source coding: cm2 (numerical with decimals); 777 - NA; 888 - DK. Upper bound capped below the 777 sentinel.",
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 700,
+          "not": {
+            "enum": [
+              777,
+              888
+            ]
+          }
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "NonDArea_A": {
+      "title": "Absolute non-dense area (cm2)",
+      "description": "Total area minus dense area.",
+      "$comment": "Source coding: cm2 (numerical with decimals); 777 - NA; 888 - DK. WARNING: a large fatty breast can yield a non-dense area near 777-888 cm2, which collides with the 3-digit sentinels; the exact values 777.0 and 888.0 are therefore treated as sentinels and cannot be distinguished from a real measurement. Dictionary defect.",
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1500,
+          "not": {
+            "enum": [
+              777,
+              888
+            ]
+          }
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "MamDensity": {
+      "title": "BIRADS density category (left & right average)",
+      "$comment": "Source coding: 1 - Fatty; 2 - Scattered areas; 3 - Heterogenously dense; 4 - Extremely dense; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Fatty"
+        },
+        {
+          "const": 2,
+          "title": "Scattered areas"
+        },
+        {
+          "const": 3,
+          "title": "Heterogeneously dense"
+        },
+        {
+          "const": 4,
+          "title": "Extremely dense"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    }
+  },
+  "required": [
+    "Mam_Qdate",
+    "MamYear",
+    "MamAge",
+    "MamBMI",
+    "MamMenoStat",
+    "MamHRTCurrent",
+    "MamType",
+    "MamProcess",
+    "ThreshPkg",
+    "ThreshPkg_detail",
+    "VolDenSoftware",
+    "VolDenSoftware_detail",
+    "PDArea_A",
+    "DenArea_A",
+    "NonDArea_A",
+    "MamDensity"
+  ]
+}

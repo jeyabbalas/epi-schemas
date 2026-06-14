@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/cohort_metadata/cohort_metadata.schema.json",
+  "title": "BCRPP COHORT_METADATA table",
+  "description": "Array of cohort/study definition records. One element = one cohort/study, keyed by study_id. These records document how each cohort defined harmonized variables (family history, menopause, pregnancy, biopsy, physical activity, smoking, alcohol, Ki67, second primary). No subject-level id is added here; missingness is encoded via sentinels and no cross-field skip patterns are enforced.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "title": "COHORT_METADATA record",
+    "allOf": [
+      {
+        "$ref": "categories/cohort_info.json"
+      },
+      {
+        "$ref": "categories/personal_family_health_history.json"
+      },
+      {
+        "$ref": "categories/menopause_info.json"
+      },
+      {
+        "$ref": "categories/aj_ancestry.json"
+      },
+      {
+        "$ref": "categories/pregnancy_info.json"
+      },
+      {
+        "$ref": "categories/biopsy_info.json"
+      },
+      {
+        "$ref": "categories/physical_activity.json"
+      },
+      {
+        "$ref": "categories/smoking.json"
+      },
+      {
+        "$ref": "categories/alcohol.json"
+      },
+      {
+        "$ref": "categories/case_info.json"
+      }
+    ],
+    "unevaluatedProperties": false
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/incident_breast_cancer/categories/pathology.json",
+  "title": "INCIDENT_BREAST_CANCER — Pathology",
+  "description": "Tumor pathology for the first and (optional) second primary breast cancers, stored wide. Second-primary fields take the NA sentinel (777) when there is no second primary (enforced at the table level).",
+  "type": "object",
+  "properties": {
+    "stage_primary1": {
+      "title": "TNM stage for first primary tumor",
+      "$comment": "Source coding: 0 - Insitu; 1,2,3,4; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "In situ"
+        },
+        {
+          "const": 1,
+          "title": "TNM stage 1"
+        },
+        {
+          "const": 2,
+          "title": "TNM stage 2"
+        },
+        {
+          "const": 3,
+          "title": "TNM stage 3"
+        },
+        {
+          "const": 4,
+          "title": "TNM stage 4"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "grade_primary1": {
+      "$ref": "#/$defs/grade",
+      "title": "Histopathological grade for first primary tumor"
+    },
+    "size_primary1": {
+      "title": "Tumor size of first primary (maximum diameter, mm)",
+      "$comment": "Source coding: Diameter in mm; 888 - Missing/Unknown.",
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500,
+          "not": {
+            "enum": [
+              888
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "sizecat_primary1": {
+      "$ref": "#/$defs/sizecat",
+      "title": "Tumor size of first primary tumor, categorized"
+    },
+    "er_primary1": {
+      "$ref": "#/$defs/neg_pos",
+      "title": "ER status of first primary tumor"
+    },
+    "pr_primary1": {
+      "$ref": "#/$defs/neg_pos",
+      "title": "PR status of first primary tumor"
+    },
+    "her2_primary1": {
+      "$ref": "#/$defs/neg_pos",
+      "title": "HER2 status of first primary tumor"
+    },
+    "ki67_primary1": {
+      "title": "Ki67 expression (% positive cells) for first primary tumor",
+      "$comment": "Source coding: Percent (0-100); 888 - Missing/Unknown. Typed Integer in source.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "not": {
+            "enum": [
+              888
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "ki67cat_primary1": {
+      "$ref": "#/$defs/ki67cat",
+      "title": "Ki67 expression level for first primary tumor (dichotomous)",
+      "description": "Include only if continuous Ki67 unavailable. See COHORT_METADATA.ki67_cat_def for the cohort's Low/High threshold."
+    },
+    "stage_primary2": {
+      "title": "TNM stage for second primary tumor",
+      "$comment": "Source coding: 0,1,2,3,4; 777 - NA; 888 - Missing/Unknown. (0 = in situ, by parallel with stage_primary1.)",
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "In situ"
+        },
+        {
+          "const": 1,
+          "title": "TNM stage 1"
+        },
+        {
+          "const": 2,
+          "title": "TNM stage 2"
+        },
+        {
+          "const": 3,
+          "title": "TNM stage 3"
+        },
+        {
+          "const": 4,
+          "title": "TNM stage 4"
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "grade_primary2": {
+      "$ref": "#/$defs/grade_na",
+      "title": "Histopathological grade for second primary tumor"
+    },
+    "size_primary2": {
+      "title": "Tumor size of second primary (maximum diameter, mm)",
+      "$comment": "Source coding: Diameter in mm; 777 - NA; 888 - Missing/Unknown.",
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500,
+          "not": {
+            "enum": [
+              777,
+              888
+            ]
+          }
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "sizecat_primary2": {
+      "$ref": "#/$defs/sizecat_na",
+      "title": "Tumor size of second primary, categorized"
+    },
+    "er_primary2": {
+      "$ref": "#/$defs/neg_pos_na",
+      "title": "ER status of second primary tumor"
+    },
+    "pr_primary2": {
+      "$ref": "#/$defs/neg_pos_na",
+      "title": "PR status of second primary tumor"
+    },
+    "her2_primary2": {
+      "$ref": "#/$defs/neg_pos_na",
+      "title": "HER2 status of second primary tumor"
+    },
+    "ki67_primary2": {
+      "title": "Ki67 expression (% positive cells) for second primary tumor",
+      "$comment": "Source coding: Percent (0-100); 777 - NA; 888 - Missing/Unknown. Typed Integer in source.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "not": {
+            "enum": [
+              777,
+              888
+            ]
+          }
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "ki67cat_primary2": {
+      "$ref": "#/$defs/ki67cat_na",
+      "title": "Ki67 expression level for second primary tumor (dichotomous)",
+      "description": "Include only if continuous Ki67 unavailable."
+    }
+  },
+  "required": [
+    "stage_primary1",
+    "grade_primary1",
+    "size_primary1",
+    "sizecat_primary1",
+    "er_primary1",
+    "pr_primary1",
+    "her2_primary1",
+    "ki67_primary1",
+    "ki67cat_primary1",
+    "stage_primary2",
+    "grade_primary2",
+    "size_primary2",
+    "sizecat_primary2",
+    "er_primary2",
+    "pr_primary2",
+    "her2_primary2",
+    "ki67_primary2",
+    "ki67cat_primary2"
+  ],
+  "$defs": {
+    "grade": {
+      "$comment": "Source coding: 1 - Well-differentiated; 2 - Moderately differentiated; 3 - Poorly/Undifferentiated; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Well-differentiated"
+        },
+        {
+          "const": 2,
+          "title": "Moderately differentiated"
+        },
+        {
+          "const": 3,
+          "title": "Poorly/Undifferentiated"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "grade_na": {
+      "$comment": "Source coding: 1 - Well-differentiated; 2 - Moderately differentiated; 3 - Poorly/Undifferentiated; 777 - NA; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Well-differentiated"
+        },
+        {
+          "const": 2,
+          "title": "Moderately differentiated"
+        },
+        {
+          "const": 3,
+          "title": "Poorly/Undifferentiated"
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "sizecat": {
+      "$comment": "Source coding: 0 - 0 cm / tumor not found; 1 - >0 to <=2cm; 2 - >2cm and <=5cm; 3 - >5cm; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "0 cm / tumor not found"
+        },
+        {
+          "const": 1,
+          "title": ">0 to <=2 cm"
+        },
+        {
+          "const": 2,
+          "title": ">2 cm and <=5 cm"
+        },
+        {
+          "const": 3,
+          "title": ">5 cm"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "sizecat_na": {
+      "$comment": "Source coding: 0 - 0 cm / tumor not found; 1 - >0 to <=2cm; 2 - >2cm and <=5cm; 3 - >5cm; 777 - NA; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "0 cm / tumor not found"
+        },
+        {
+          "const": 1,
+          "title": ">0 to <=2 cm"
+        },
+        {
+          "const": 2,
+          "title": ">2 cm and <=5 cm"
+        },
+        {
+          "const": 3,
+          "title": ">5 cm"
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "neg_pos": {
+      "$comment": "Source coding: 0 - Negative; 1 - Positive; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "Negative"
+        },
+        {
+          "const": 1,
+          "title": "Positive"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "neg_pos_na": {
+      "$comment": "Source coding: 0 - Negative; 1 - Positive; 777 - NA; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "Negative"
+        },
+        {
+          "const": 1,
+          "title": "Positive"
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "ki67cat": {
+      "$comment": "Source coding: 0 - Low; 1 - High; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "Low"
+        },
+        {
+          "const": 1,
+          "title": "High"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "ki67cat_na": {
+      "$comment": "Source coding: 0 - Low; 1 - High; 777 - NA; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "Low"
+        },
+        {
+          "const": 1,
+          "title": "High"
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    }
+  }
+}

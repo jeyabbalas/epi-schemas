@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/incident_breast_cancer/incident_breast_cancer.schema.json",
+  "title": "BCRPP INCIDENT_BREAST_CANCER table",
+  "description": "Array of incident breast cancer records. One element = one participant's case record, with first and optional second primary tumors stored wide (at most one row per participant). subject_id links to the CORE table.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "title": "INCIDENT_BREAST_CANCER record",
+    "allOf": [
+      {
+        "$ref": "categories/identification.json"
+      },
+      {
+        "$ref": "categories/diagnostic.json"
+      },
+      {
+        "$ref": "categories/pathology.json"
+      },
+      {
+        "$comment": "Skip pattern: no second primary (dxdate_primary2=7777) => every other *_primary2 field takes its NA sentinel 777.",
+        "if": {
+          "required": [
+            "dxdate_primary2"
+          ],
+          "properties": {
+            "dxdate_primary2": {
+              "const": 7777
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "detection_primary2": {
+              "const": 777
+            },
+            "detection_detail_primary2": {
+              "const": 777
+            },
+            "invasive_primary2": {
+              "const": 777
+            },
+            "laterality_primary2": {
+              "const": 777
+            },
+            "lateralityTime_primary2": {
+              "const": 777
+            },
+            "stage_primary2": {
+              "const": 777
+            },
+            "grade_primary2": {
+              "const": 777
+            },
+            "size_primary2": {
+              "const": 777
+            },
+            "sizecat_primary2": {
+              "const": 777
+            },
+            "er_primary2": {
+              "const": 777
+            },
+            "pr_primary2": {
+              "const": 777
+            },
+            "her2_primary2": {
+              "const": 777
+            },
+            "ki67_primary2": {
+              "const": 777
+            },
+            "ki67cat_primary2": {
+              "const": 777
+            }
+          }
+        }
+      }
+    ],
+    "unevaluatedProperties": false
+  }
+}

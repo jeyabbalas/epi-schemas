@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/cohort_metadata/categories/smoking.json",
+  "title": "COHORT_METADATA — Smoking",
+  "description": "How the cohort defined a current smoker (drives interpretation of CORE.smoking_status).",
+  "type": "object",
+  "properties": {
+    "smoker_def": {
+      "title": "Definition for current smoker",
+      "$comment": "Source coding: 1 - Smoke at least once per week (2 months or longer); 2 - At least 7 cigarettes per week; 3 - Smoke at least 1 pack per month; 4 - Minimum of 100 cigarettes smoked per lifetime; 5 - Other (please provide text). No missing code defined in source.",
+      "oneOf": [
+        { "const": 1, "title": "Smoke at least once per week (2 months or longer)" },
+        { "const": 2, "title": "At least 7 cigarettes per week" },
+        { "const": 3, "title": "Smoke at least 1 pack per month" },
+        { "const": 4, "title": "Minimum of 100 cigarettes smoked per lifetime" },
+        { "const": 5, "title": "Other (see smoker_def_other)" }
+      ]
+    },
+    "smoker_def_other": {
+      "type": "string",
+      "title": "Definition for current smoker, text",
+      "description": "Free text; provide when smoker_def = 5 (Other)."
+    }
+  },
+  "required": [
+    "smoker_def",
+    "smoker_def_other"
+  ]
+}

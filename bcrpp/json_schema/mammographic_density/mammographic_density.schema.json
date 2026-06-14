@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/mammographic_density/mammographic_density.schema.json",
+  "title": "BCRPP MAMMOGRAPHIC_DENSITY table",
+  "description": "Array of mammographic-density records. One element = one mammogram / density assessment for a participant. subject_id links to the CORE table and is not unique within this table. Missingness is encoded via sentinels; no cross-field skip patterns are enforced for this table.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "title": "MAMMOGRAPHIC_DENSITY record",
+    "allOf": [
+      {
+        "$ref": "categories/identification.json"
+      },
+      {
+        "$ref": "categories/mammographic_density.json"
+      }
+    ],
+    "unevaluatedProperties": false
+  }
+}

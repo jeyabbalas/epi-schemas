@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/mammographic_density/categories/identification.json",
+  "title": "MAMMOGRAPHIC_DENSITY — Identification",
+  "description": "Link to the participant. subject_id is added (per project request) so density assessments can be joined to the CORE table. One participant may have several mammogram records; subject_id is not unique within this table.",
+  "type": "object",
+  "properties": {
+    "subject_id": {
+      "$ref": "../../common/defs.json#/$defs/subject_id"
+    }
+  },
+  "required": [
+    "subject_id"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/cohort_metadata/categories/biopsy_info.json",
+  "title": "COHORT_METADATA — Biopsy Info",
+  "description": "How the cohort determined the number of biopsies (drives interpretation of CORE.Biopsies_number).",
+  "type": "object",
+  "properties": {
+    "biopsynum_def": {
+      "title": "How the number of biopsies was determined",
+      "$comment": "Source coding: 1 - Number specifically asked; 2 - Number derived from confirmed biopsies from BBD information; 3 - Other; 777 - NA (did not record); 888 - Unknown.",
+      "oneOf": [
+        { "const": 1, "title": "Number specifically asked" },
+        { "const": 2, "title": "Number derived from confirmed biopsies from BBD information" },
+        { "const": 3, "title": "Other" },
+        { "const": 777, "title": "NA (did not record)" },
+        { "$ref": "../../common/defs.json#/$defs/missing3" }
+      ]
+    },
+    "biopsynum_other": {
+      "type": "string",
+      "title": "How the number of biopsies was determined, if 'other'",
+      "description": "Free text; provide when biopsynum_def = 3 (Other)."
+    }
+  },
+  "required": [
+    "biopsynum_def",
+    "biopsynum_other"
+  ]
+}

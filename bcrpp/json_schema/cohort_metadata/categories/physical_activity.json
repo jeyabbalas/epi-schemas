@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/cohort_metadata/categories/physical_activity.json",
+  "title": "COHORT_METADATA — Physical Activity",
+  "description": "How the cohort derived the leisure-time physical activity variables (CORE.pa_mets / pa_pct).",
+  "type": "object",
+  "properties": {
+    "pa_mets_def": {
+      "title": "Derivation of leisure time physical activity (MET hrs/wk)",
+      "$comment": "Source coding: 1 - Cohort-derived MET hrs/wk provided for harmonization; 2 - METs from cohort publication; 3 - Compendium of physical activities. No missing code defined in source.",
+      "oneOf": [
+        { "const": 1, "title": "Cohort-derived MET hrs/wk provided for harmonization" },
+        { "const": 2, "title": "METs from cohort publication" },
+        { "const": 3, "title": "Compendium of physical activities" }
+      ]
+    },
+    "pa_pct_def": {
+      "title": "Derivation of leisure time physical activity percentile",
+      "$comment": "Source coding: 1 - Percentile based on duration of LT moderate and vigorous activity (e.g. from harmonized METs variables); 2 - categorical frequency of LT moderate and vigorous activity; 3 - categorical frequency of LT vigorous activity only; 4 - range of 'low to high' activity not defined as duration or frequency and not described as LT; 5 - duration of LT vigorous activity only; 6 - frequency of LT activity, level unspecified. No missing code defined in source. [Source has typos 'baed', 'unspecfied'.]",
+      "oneOf": [
+        { "const": 1, "title": "Duration of LT moderate and vigorous activity (e.g. harmonized METs)" },
+        { "const": 2, "title": "Categorical frequency of LT moderate and vigorous activity" },
+        { "const": 3, "title": "Categorical frequency of LT vigorous activity only" },
+        { "const": 4, "title": "Range of 'low to high' activity, not duration/frequency and not described as LT" },
+        { "const": 5, "title": "Duration of LT vigorous activity only" },
+        { "const": 6, "title": "Frequency of LT activity, level unspecified" }
+      ]
+    }
+  },
+  "required": [
+    "pa_mets_def",
+    "pa_pct_def"
+  ]
+}

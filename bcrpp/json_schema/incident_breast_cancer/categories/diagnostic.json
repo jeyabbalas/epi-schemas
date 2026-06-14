@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/incident_breast_cancer/categories/diagnostic.json",
+  "title": "INCIDENT_BREAST_CANCER — Diagnostic",
+  "description": "Diagnosis and detection details for the first and (optional) second primary breast cancers, stored wide. When there is no second primary, dxdate_primary2 = 7777 (NA) and every other *_primary2 field takes its NA sentinel (777); this is enforced at the table level.",
+  "type": "object",
+  "properties": {
+    "dxdate_primary1": {
+      "title": "Year of diagnosis of 1st primary breast cancer",
+      "$comment": "Source coding: yyyy; 8888 - Missing/Unknown.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2030,
+          "not": {
+            "enum": [
+              8888
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing4"
+        }
+      ]
+    },
+    "detection_primary1": {
+      "$ref": "#/$defs/detection",
+      "title": "Mode of detection of 1st primary breast cancer"
+    },
+    "detection_detail_primary1": {
+      "$ref": "#/$defs/detection_detail",
+      "title": "Details on mode of detection of 1st primary breast cancer"
+    },
+    "invasive_primary1": {
+      "$ref": "#/$defs/invasive",
+      "title": "Invasive or in situ for 1st primary breast cancer"
+    },
+    "dxdate_primary2": {
+      "title": "Year of diagnosis of 2nd primary breast cancer",
+      "description": "See COHORT_METADATA.second_primary_def for the guideline used to identify a second primary (vs. metastasis).",
+      "$comment": "Source coding: yyyy; 7777 - NA (no second primary); 8888 - Missing/Unknown.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2030,
+          "not": {
+            "enum": [
+              7777,
+              8888
+            ]
+          }
+        },
+        {
+          "const": 7777,
+          "title": "NA (no second primary)"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing4"
+        }
+      ]
+    },
+    "detection_primary2": {
+      "$ref": "#/$defs/detection_na",
+      "title": "Mode of detection of 2nd primary breast cancer"
+    },
+    "detection_detail_primary2": {
+      "$ref": "#/$defs/detection_detail_na",
+      "title": "Details on mode of detection of 2nd primary breast cancer"
+    },
+    "invasive_primary2": {
+      "$ref": "#/$defs/invasive_na",
+      "title": "Invasive or in situ for 2nd primary breast cancer"
+    },
+    "laterality_primary2": {
+      "title": "Laterality status of second primary tumor",
+      "description": "If bilateral breast cancer, enter 0 (contralateral).",
+      "$comment": "Source coding: 0 = contralateral; 1 = ipsilateral; 777 = NA; 888 = DK.",
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "Contralateral"
+        },
+        {
+          "const": 1,
+          "title": "Ipsilateral"
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "lateralityTime_primary2": {
+      "title": "Time between first and second primary breast cancer (years)",
+      "description": "Applicable if laterality_primary2 = 0 or 1.",
+      "$comment": "Source coding: years; 777 = NA; 888 = DK. (Interval in years, hence the 3-digit NA sentinel 777, not 7777.)",
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80,
+          "not": {
+            "enum": [
+              777,
+              888
+            ]
+          }
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    }
+  },
+  "required": [
+    "dxdate_primary1",
+    "detection_primary1",
+    "detection_detail_primary1",
+    "invasive_primary1",
+    "dxdate_primary2",
+    "detection_primary2",
+    "detection_detail_primary2",
+    "invasive_primary2",
+    "laterality_primary2",
+    "lateralityTime_primary2"
+  ],
+  "$defs": {
+    "detection": {
+      "$comment": "Source coding: 1 - Screen-detected; 2 - Non-screen detected; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Screen-detected"
+        },
+        {
+          "const": 2,
+          "title": "Non-screen detected"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "detection_na": {
+      "$comment": "Source coding: 1 - Screen-detected; 2 - Non-screen detected; 777 - NA; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Screen-detected"
+        },
+        {
+          "const": 2,
+          "title": "Non-screen detected"
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "detection_detail": {
+      "$comment": "Source coding: 1 - Mammography; 2 - Sonography; 3 - Self-detected by palpation; 4 - Medical exam; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Mammography"
+        },
+        {
+          "const": 2,
+          "title": "Sonography"
+        },
+        {
+          "const": 3,
+          "title": "Self-detected by palpation"
+        },
+        {
+          "const": 4,
+          "title": "Medical exam"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "detection_detail_na": {
+      "$comment": "Source coding: 1 - Mammography; 2 - Sonography; 3 - Self-detected by palpation; 4 - Medical exam; 777 - NA; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Mammography"
+        },
+        {
+          "const": 2,
+          "title": "Sonography"
+        },
+        {
+          "const": 3,
+          "title": "Self-detected by palpation"
+        },
+        {
+          "const": 4,
+          "title": "Medical exam"
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "invasive": {
+      "$comment": "Source coding: 1 - Invasive; 2 - Insitu; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Invasive"
+        },
+        {
+          "const": 2,
+          "title": "In situ"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
+    "invasive_na": {
+      "$comment": "Source coding: 1 - Invasive; 2 - Insitu; 777 - NA; 888 - Missing/Unknown.",
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Invasive"
+        },
+        {
+          "const": 2,
+          "title": "In situ"
+        },
+        {
+          "const": 777,
+          "title": "NA"
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    }
+  }
+}

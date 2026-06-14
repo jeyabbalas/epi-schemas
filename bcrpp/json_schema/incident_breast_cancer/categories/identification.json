@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/incident_breast_cancer/categories/identification.json",
+  "title": "INCIDENT_BREAST_CANCER — Identification",
+  "description": "Link to the participant. subject_id is added (per project request) so case records can be joined to the CORE table. There is at most one INCIDENT_BREAST_CANCER row per participant, so subject_id is unique within this table.",
+  "type": "object",
+  "properties": {
+    "subject_id": {
+      "$ref": "../../common/defs.json#/$defs/subject_id"
+    }
+  },
+  "required": [
+    "subject_id"
+  ]
+}

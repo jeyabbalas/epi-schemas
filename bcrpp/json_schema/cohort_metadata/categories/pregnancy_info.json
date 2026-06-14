@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://epi-schemas.bcrpp/cohort_metadata/categories/pregnancy_info.json",
+  "title": "COHORT_METADATA — Pregnancy Info",
+  "description": "How the cohort defined full-term pregnancies (drives interpretation of CORE.parity).",
+  "type": "object",
+  "properties": {
+    "preg_def": {
+      "title": "Definition for full-term pregnancies",
+      "$comment": "Source coding: 1 - Pregnancies lasting 20+ weeks; 2 - 5+ months; 3 - 26+ weeks; 4 - 6+ months; 5 - 7+ months; 6 - Full term pregnancy (no specific definition); 7 - Live births; 8 - Live births and still births; 9 - Number of children; 888 - Unknown.",
+      "oneOf": [
+        { "const": 1, "title": "Pregnancies lasting 20+ weeks" },
+        { "const": 2, "title": "Pregnancies lasting 5+ months" },
+        { "const": 3, "title": "Pregnancies lasting 26+ weeks" },
+        { "const": 4, "title": "Pregnancies lasting 6+ months" },
+        { "const": 5, "title": "Pregnancies lasting 7+ months" },
+        { "const": 6, "title": "Full term pregnancy (no specific definition)" },
+        { "const": 7, "title": "Live births" },
+        { "const": 8, "title": "Live births and still births" },
+        { "const": 9, "title": "Number of children" },
+        { "$ref": "../../common/defs.json#/$defs/missing3" }
+      ]
+    }
+  },
+  "required": [
+    "preg_def"
+  ]
+}
