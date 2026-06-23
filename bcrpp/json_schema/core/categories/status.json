@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epi-schemas.bcrpp/core/categories/status.json",
+  "$id": "https://raw.githubusercontent.com/jeyabbalas/epi-schemas/refs/heads/main/bcrpp/json_schema/core/categories/status.json",
   "title": "CORE — Status",
   "description": "Breast cancer case status.",
   "type": "object",
@@ -8,7 +8,6 @@
     "Status": {
       "title": "Breast cancer status",
       "description": "Coded 1 if the participant was diagnosed with breast cancer (invasive or in situ) prior to cohort enrollment (prevalent breast cancer) or diagnosed over cohort follow-up; otherwise 0.",
-      "$comment": "Source coding: 0 - non-breast cancer case; 1 - case. No missing code defined in source. Variable name is capitalised ('Status') in the dictionary.",
       "oneOf": [
         {
           "const": 0,

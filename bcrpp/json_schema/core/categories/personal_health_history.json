@@ -1,13 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epi-schemas.bcrpp/core/categories/personal_health_history.json",
+  "$id": "https://raw.githubusercontent.com/jeyabbalas/epi-schemas/refs/heads/main/bcrpp/json_schema/core/categories/personal_health_history.json",
   "title": "CORE — Personal Health History",
   "description": "Breast biopsy and benign breast disease (BBD) history. Up to four BBD diagnoses are stored wide; unused slots take the NA sentinel (777 for type, 7777 for year).",
   "type": "object",
   "properties": {
     "Biopsies_yesno": {
       "title": "Ever had a breast biopsy (excluding biopsies leading to a cancer diagnosis in cases)",
-      "$comment": "Source coding: 0 - No; 1 - Yes; 888 - Missing.",
       "oneOf": [
         {
           "const": 0,
@@ -25,7 +24,6 @@
     "Biopsies_number": {
       "title": "Number of breast biopsies (excluding biopsies leading to a breast cancer diagnosis in cases)",
       "description": "See COHORT_METADATA.biopsynum_def for how the number of biopsies was determined.",
-      "$comment": "Source coding: number; 888 - Missing/Unknown.",
       "anyOf": [
         {
           "type": "integer",
@@ -44,7 +42,6 @@
     },
     "BBD_history": {
       "title": "History of benign breast disease",
-      "$comment": "Source coding: 0 - No; 1 - Yes; 888 - Missing/Unknown.",
       "oneOf": [
         {
           "const": 0,
@@ -61,7 +58,6 @@
     },
     "BBD_number": {
       "title": "Number of benign breast disease diagnoses",
-      "$comment": "Source coding: number 0-4; 5 - more than 4; 888 - Missing/Unknown. Top-coded categorical, not a free integer.",
       "oneOf": [
         {
           "const": 0,
@@ -141,7 +137,6 @@
   ],
   "$defs": {
     "bbd_type": {
-      "$comment": "Source coding: 1 - non-proliferative disease; 2 - proliferative disease without atypia; 3 - atypical hyperplasia; 777 - NA; 888 - Missing/Unknown.",
       "oneOf": [
         {
           "const": 1,
@@ -165,7 +160,6 @@
       ]
     },
     "bbd_year": {
-      "$comment": "Source coding: yyyy; 7777 - NA; 8888 - Missing/Unknown. (Some slots typed 'Date' in source but are 4-digit calendar years.)",
       "anyOf": [
         {
           "type": "integer",

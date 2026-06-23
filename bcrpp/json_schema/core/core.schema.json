@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epi-schemas.bcrpp/core/core.schema.json",
-  "title": "BCRPP CORE table",
+  "$id": "https://raw.githubusercontent.com/jeyabbalas/epi-schemas/refs/heads/main/bcrpp/json_schema/core/core.schema.json",
+  "title": "BCRPP - CORE table",
   "description": "Array of CORE records. One element = one participant at one questionnaire / record cycle. Each record is the union of the category object schemas; structurally-missing values are encoded via sentinels and the key skip patterns are enforced by the conditional blocks below.",
   "type": "array",
   "items": {

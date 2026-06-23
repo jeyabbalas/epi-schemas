@@ -1,13 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epi-schemas.bcrpp/core/categories/screening_history.json",
+  "$id": "https://raw.githubusercontent.com/jeyabbalas/epi-schemas/refs/heads/main/bcrpp/json_schema/core/categories/screening_history.json",
   "title": "CORE — Screening History",
   "description": "Mammographic screening history.",
   "type": "object",
   "properties": {
     "screen_ever": {
       "title": "Ever had a screening mammogram",
-      "$comment": "Source coding: 0 - Never; 1 - Ever; 888 - Missing/Unknown.",
       "oneOf": [
         {
           "const": 0,
@@ -24,7 +23,6 @@
     },
     "screen_start": {
       "title": "Age at first screening mammogram",
-      "$comment": "Source coding: Age in years; 777 - Never screened; 888 - Unknown/Missing.",
       "anyOf": [
         {
           "type": "number",
@@ -48,7 +46,6 @@
     },
     "lastscreen_year": {
       "title": "Year of last screening mammogram",
-      "$comment": "Source coding: YYYY; 7777 - Never screened; 8888 - Unknown/Missing.",
       "anyOf": [
         {
           "type": "integer",

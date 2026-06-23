@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epi-schemas.bcrpp/core/categories/family_health_history.json",
+  "$id": "https://raw.githubusercontent.com/jeyabbalas/epi-schemas/refs/heads/main/bcrpp/json_schema/core/categories/family_health_history.json",
   "title": "CORE — Family Health History",
   "description": "Family history of breast and ovarian cancer. Count fields use 888 = Don't Know. Soft consistency rules quoted from the source (e.g. 'if sisters=0 then brCancerSis should be 0') are documented but not enforced.",
   "type": "object",
@@ -8,7 +8,6 @@
     "fhx_fdr_brca": {
       "title": "Family history of breast cancer (first degree relative)",
       "description": "See COHORT_METADATA.fhx_def for which relatives were included.",
-      "$comment": "Source coding: 0 - No; 1 - Yes; 888 - Missing.",
       "oneOf": [
         {
           "const": 0,
@@ -26,7 +25,6 @@
     "sisters": {
       "title": "Total number of sisters",
       "description": "Including half-sisters.",
-      "$comment": "Source coding: 888 = DK (Don't Know). Variable type 'quantitative - continuous'.",
       "anyOf": [
         {
           "type": "integer",
@@ -46,7 +44,6 @@
     "brCancerSis": {
       "title": "Number of sisters with breast cancer",
       "description": "Including half-sisters. Consistency (not enforced): if sisters=0 then brCancerSis should be 0.",
-      "$comment": "Source coding: integer; 888 = DK.",
       "anyOf": [
         {
           "type": "integer",
@@ -65,7 +62,6 @@
     },
     "daughters": {
       "title": "Total number of daughters",
-      "$comment": "Source coding: integer; 888 = DK.",
       "anyOf": [
         {
           "type": "integer",
@@ -85,7 +81,6 @@
     "brCancerDau": {
       "title": "Number of daughters with breast cancer",
       "description": "Consistency (not enforced): if daughters=0 then brCancerDau should be 0.",
-      "$comment": "Source coding: integer; 888 = DK.",
       "anyOf": [
         {
           "type": "integer",
@@ -104,7 +99,6 @@
     },
     "brCancerMom": {
       "title": "Mother had breast cancer",
-      "$comment": "Source coding: 0=No, 1=Yes, 888=DK.",
       "oneOf": [
         {
           "const": 0,
@@ -121,7 +115,6 @@
     },
     "brCancerDad": {
       "title": "Father had breast cancer",
-      "$comment": "Source coding: 0=No, 1=Yes, 888=DK.",
       "oneOf": [
         {
           "const": 0,
@@ -139,7 +132,6 @@
     "FHisFstBC": {
       "title": "First degree female family history of breast cancer",
       "description": "First degree: mother, sisters, daughters.",
-      "$comment": "Source coding: 0=No, 1=Yes, 888=DK.",
       "oneOf": [
         {
           "const": 0,
@@ -157,7 +149,6 @@
     "FHisFstBCNr": {
       "title": "Number of first degree female family members with breast cancer",
       "description": "Consistency (not enforced): if FHisFstBC=0 then FHisFstBCNr should be 0.",
-      "$comment": "Source coding: integer; 888 = DK.",
       "anyOf": [
         {
           "type": "integer",
@@ -177,7 +168,6 @@
     "fam1grBC50": {
       "title": "Number of first degree female family members with breast cancer before age 50 (<50)",
       "description": "Consistency (not enforced): if FHisFstBC=0 then fam1grBC50 should be 0.",
-      "$comment": "Source coding: integer; 888 = DK.",
       "anyOf": [
         {
           "type": "integer",
@@ -197,7 +187,6 @@
     "ovCancerSis": {
       "title": "Number of sisters with ovarian cancer",
       "description": "Including half-sisters. Consistency (not enforced): if sisters=0 then ovCancerSis should be 0.",
-      "$comment": "Source coding: integer; 888 = DK.",
       "anyOf": [
         {
           "type": "integer",
@@ -217,7 +206,6 @@
     "ovCancerDau": {
       "title": "Number of daughters with ovarian cancer",
       "description": "Consistency (not enforced): if daughters=0 then ovCancerDau should be 0.",
-      "$comment": "Source coding: integer; 888 = DK.",
       "anyOf": [
         {
           "type": "integer",
@@ -236,7 +224,6 @@
     },
     "ovCancerMom": {
       "title": "Mother had ovarian cancer",
-      "$comment": "Source coding: 0=No, 1=Yes, 888=DK.",
       "oneOf": [
         {
           "const": 0,
@@ -254,7 +241,6 @@
     "FHisFstOC": {
       "title": "First degree female family members with ovarian cancer",
       "description": "First degree: mother, sisters, daughters.",
-      "$comment": "Source coding: 0=No, 1=Yes, 888=DK.",
       "oneOf": [
         {
           "const": 0,
@@ -272,7 +258,6 @@
     "FHisFstOCNr": {
       "title": "Number of first degree female family members with ovarian cancer",
       "description": "Consistency (not enforced): if FHisFstOC=0 then FHisFstOCNr should be 0.",
-      "$comment": "Source coding: integer; 888 = DK.",
       "anyOf": [
         {
           "type": "integer",
@@ -292,7 +277,6 @@
     "fam1grOC50": {
       "title": "Number of first degree family members with ovarian cancer before age 50 (<50)",
       "description": "Consistency (not enforced): if FHisFstOC=0 then fam1grOC50 should be 0.",
-      "$comment": "Source coding: integer; 888 = DK. NOTE: the source comment erroneously references 'FHisFstBC=0'; the intended gate is FHisFstOC.",
       "anyOf": [
         {
           "type": "integer",

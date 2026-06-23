@@ -1,13 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epi-schemas.bcrpp/core/categories/reproductive_history.json",
+  "$id": "https://raw.githubusercontent.com/jeyabbalas/epi-schemas/refs/heads/main/bcrpp/json_schema/core/categories/reproductive_history.json",
   "title": "CORE — Reproductive History",
   "description": "Menstrual, pregnancy, breastfeeding, contraceptive, menopause and HRT history. Pregnancy/birth slots are stored wide; inapplicable slots take 666 (fewer than N full-term pregnancies) or 777 (nonparous). The cross-field skip rules are enforced at the table level (see core.schema.json).",
   "type": "object",
   "properties": {
     "agemenarche": {
       "title": "Age at menarche",
-      "$comment": "Source coding: Age in years; 777 - Never had a period; 888 - Missing/Unknown.",
       "anyOf": [
         {
           "type": "number",
@@ -31,7 +30,6 @@
     },
     "parous": {
       "title": "Parous or not",
-      "$comment": "Source coding: 0 - Non-parous; 1 - Parous; 888 - Missing.",
       "oneOf": [
         {
           "const": 0,
@@ -46,9 +44,27 @@
         }
       ]
     },
+    "parity": {
+      "title": "Number of pregnancies (full-term)",
+      "description": "See COHORT_METADATA.preg_def for the cohort's definition of full-term pregnancies.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30,
+          "not": {
+            "enum": [
+              888
+            ]
+          }
+        },
+        {
+          "$ref": "../../common/defs.json#/$defs/missing3"
+        }
+      ]
+    },
     "age_preg1": {
       "title": "Age at first pregnancy (full-term)",
-      "$comment": "Source coding: Age in years; 777 - Nonparous; 888 - Missing/Unknown.",
       "anyOf": [
         {
           "type": "number",
@@ -70,74 +86,53 @@
         }
       ]
     },
-    "parity": {
-      "title": "Number of pregnancies (full-term)",
-      "description": "See COHORT_METADATA.preg_def for the cohort's definition of full-term pregnancies.",
-      "$comment": "Source coding: 0+; 888 - Missing/Unknown. Open-ended count, not a closed enum. No nonparous sentinel: a non-parous participant is expected to record 0.",
-      "anyOf": [
-        {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 30,
-          "not": {
-            "enum": [
-              888
-            ]
-          }
-        },
-        {
-          "$ref": "../../common/defs.json#/$defs/missing3"
-        }
-      ]
-    },
     "age_preg2": {
       "$ref": "#/$defs/age_preg_later",
-      "title": "Age at second pregnancy (full-term)",
+      "title": "Age at second pregnancy (full-term); N=2",
       "$comment": "666 - N/A (<2 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "age_preg3": {
       "$ref": "#/$defs/age_preg_later",
-      "title": "Age at third pregnancy (full-term)",
+      "title": "Age at third pregnancy (full-term); N=3",
       "$comment": "666 - N/A (<3 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "age_preg4": {
       "$ref": "#/$defs/age_preg_later",
-      "title": "Age at fourth pregnancy (full-term)",
+      "title": "Age at fourth pregnancy (full-term); N=4",
       "$comment": "666 - N/A (<4 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "age_preg5": {
       "$ref": "#/$defs/age_preg_later",
-      "title": "Age at fifth pregnancy (full-term)",
+      "title": "Age at fifth pregnancy (full-term); N=5",
       "$comment": "666 - N/A (<5 pregnancies); 777 - Nonparous; 888 - Missing. (Source label has a stray 'first'.)"
     },
     "age_preg6": {
       "$ref": "#/$defs/age_preg_later",
-      "title": "Age at sixth pregnancy (full-term)",
+      "title": "Age at sixth pregnancy (full-term); N=6",
       "$comment": "666 - N/A (<6 pregnancies); 777 - Nonparous; 888 - Missing. (Source label has a stray 'first'.)"
     },
     "age_preg7": {
       "$ref": "#/$defs/age_preg_later",
-      "title": "Age at seventh pregnancy (full-term)",
+      "title": "Age at seventh pregnancy (full-term); N=7",
       "$comment": "666 - N/A (<7 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "age_preg8": {
       "$ref": "#/$defs/age_preg_later",
-      "title": "Age at eighth pregnancy (full-term)",
+      "title": "Age at eighth pregnancy (full-term); N=8",
       "$comment": "666 - N/A (<8 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "age_preg9": {
       "$ref": "#/$defs/age_preg_later",
-      "title": "Age at ninth pregnancy (full-term)",
+      "title": "Age at ninth pregnancy (full-term); N=9",
       "$comment": "666 - N/A (<9 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "age_preg10": {
       "$ref": "#/$defs/age_preg_later",
-      "title": "Age at tenth pregnancy (full-term)",
+      "title": "Age at tenth pregnancy (full-term); N=10",
       "$comment": "666 - N/A (<10 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "breastfeed": {
       "title": "Ever breastfeed",
-      "$comment": "Source coding: 0 - Never Breastfed; 1 - Ever Breastfed; 777 - Nonparous; 888 - Missing/Unknown.",
       "oneOf": [
         {
           "const": 0,
@@ -159,7 +154,6 @@
     "breastfeed_dur": {
       "title": "Cumulative lifetime duration of breastfeeding (months)",
       "description": "Enter 0 if parous and did not breastfeed.",
-      "$comment": "Source coding: Time in months; 777 - Nonparous; 888 - Missing/Unknown.",
       "anyOf": [
         {
           "type": "number",
@@ -184,7 +178,6 @@
     "breastfeed_dur_b1": {
       "title": "Duration of breastfeeding (months) for first birth",
       "description": "Enter 0 if parous and did not breastfeed for the first birth.",
-      "$comment": "Source coding: Time in months; 777 - Nonparous; 888 - Missing/Unknown.",
       "anyOf": [
         {
           "type": "number",
@@ -208,52 +201,51 @@
     },
     "breastfeed_dur_b2": {
       "$ref": "#/$defs/bf_dur_later",
-      "title": "Duration of breastfeeding (months) for second birth",
+      "title": "Duration of breastfeeding (months) for second birth; N=2",
       "$comment": "666 - N/A (<2 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "breastfeed_dur_b3": {
       "$ref": "#/$defs/bf_dur_later",
-      "title": "Duration of breastfeeding (months) for third birth",
+      "title": "Duration of breastfeeding (months) for third birth; N=3",
       "$comment": "666 - N/A (<3 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "breastfeed_dur_b4": {
       "$ref": "#/$defs/bf_dur_later",
-      "title": "Duration of breastfeeding (months) for fourth birth",
+      "title": "Duration of breastfeeding (months) for fourth birth; N=4",
       "$comment": "666 - N/A (<4 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "breastfeed_dur_b5": {
       "$ref": "#/$defs/bf_dur_later",
-      "title": "Duration of breastfeeding (months) for fifth birth",
+      "title": "Duration of breastfeeding (months) for fifth birth; N=5",
       "$comment": "666 - N/A (<5 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "breastfeed_dur_b6": {
       "$ref": "#/$defs/bf_dur_later",
-      "title": "Duration of breastfeeding (months) for sixth birth",
+      "title": "Duration of breastfeeding (months) for sixth birth; N=6",
       "$comment": "666 - N/A (<6 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "breastfeed_dur_b7": {
       "$ref": "#/$defs/bf_dur_later",
-      "title": "Duration of breastfeeding (months) for seventh birth",
+      "title": "Duration of breastfeeding (months) for seventh birth; N=7",
       "$comment": "666 - N/A (<7 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "breastfeed_dur_b8": {
       "$ref": "#/$defs/bf_dur_later",
-      "title": "Duration of breastfeeding (months) for eighth birth",
+      "title": "Duration of breastfeeding (months) for eighth birth; N=8",
       "$comment": "666 - N/A (<8 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "breastfeed_dur_b9": {
       "$ref": "#/$defs/bf_dur_later",
-      "title": "Duration of breastfeeding (months) for ninth birth",
+      "title": "Duration of breastfeeding (months) for ninth birth; N=9",
       "$comment": "666 - N/A (<9 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "breastfeed_dur_b10": {
       "$ref": "#/$defs/bf_dur_later",
-      "title": "Duration of breastfeeding (months) for tenth birth",
+      "title": "Duration of breastfeeding (months) for tenth birth; N=10",
       "$comment": "666 - N/A (<10 pregnancies); 777 - Nonparous; 888 - Missing."
     },
     "ocuse_ever": {
       "title": "Ever use of oral contraceptives",
-      "$comment": "Source coding: 0 - Never used oral contraceptives; 1 - Ever used oral contraceptives; 888 - Missing/Unknown.",
       "oneOf": [
         {
           "const": 0,
@@ -270,7 +262,6 @@
     },
     "ocuse_current": {
       "title": "Current OC use (at record_date)",
-      "$comment": "Source coding: 0 - No; 1 - Yes; 888 - Missing/Unknown. (No nonuser sentinel defined.)",
       "oneOf": [
         {
           "const": 0,
@@ -287,7 +278,6 @@
     },
     "ocuse_dur": {
       "title": "Lifetime duration of oral contraceptive use (months)",
-      "$comment": "Source coding: Time in months; 777 - NA (never user); 888 - Missing/Unknown.",
       "anyOf": [
         {
           "type": "number",
@@ -311,7 +301,6 @@
     },
     "ocuse_start": {
       "title": "Age at first use of oral contraceptive",
-      "$comment": "Source coding: Age in years; 777 - NA (never user); 888 - Missing/Unknown.",
       "anyOf": [
         {
           "type": "number",
@@ -336,7 +325,6 @@
     "ocuse_stop": {
       "title": "Age at last use of oral contraceptive",
       "description": "Age in years if stopped before reference date.",
-      "$comment": "Source coding: 666 - Current user; 777 - NA (never user); 888 - Missing/Unknown.",
       "anyOf": [
         {
           "type": "number",
@@ -365,7 +353,6 @@
     },
     "othcontracep_ever": {
       "title": "Use of other types of hormonal contraceptives",
-      "$comment": "Source coding: 0 - Never; 1 - Ever; 888 - Missing/Unknown.",
       "oneOf": [
         {
           "const": 0,
@@ -382,7 +369,6 @@
     },
     "othcontracep_current": {
       "title": "Current use of other types of hormonal contraceptives",
-      "$comment": "Source coding: 0 - No; 1 - Yes; 777 - NA (never user); 888 - Missing/Unknown.",
       "oneOf": [
         {
           "const": 0,
@@ -404,7 +390,7 @@
     "meno_status": {
       "title": "Menopausal status",
       "description": "See COHORT_METADATA.menoage_def for how age of menopause and/or menopausal status was defined.",
-      "$comment": "Source coding: 1 - Postmenopausal; 2 - Premenopausal [source spells 'Premenopuasal']; 3 - Perimenopausal/other; 888 - Missing/Unknown. NOTE: this 1=Post/2=Pre coding is INVERTED relative to MAMMOGRAPHIC_DENSITY.MamMenoStat (1=Pre/2=Post).",
+      "$comment": "NOTE: this 1=Post/2=Pre coding is inverted relative to MAMMOGRAPHIC_DENSITY.MamMenoStat (1=Pre/2=Post).",
       "oneOf": [
         {
           "const": 1,
@@ -426,7 +412,6 @@
     "meno_age": {
       "title": "Age at menopause (years)",
       "description": "Surgically/medically induced menopause can occur well before the typical natural range.",
-      "$comment": "Source coding: Age in years; 777 - Premenopausal at questionnaire; 888 - Missing/Unknown.",
       "anyOf": [
         {
           "type": "number",
@@ -450,7 +435,6 @@
     },
     "meno_reason": {
       "title": "Reason for menopause",
-      "$comment": "Source coding: 1 - Natural; 2 - Surgical; 3 - Radiation/Chemotherapy induced; 4 - Medication; 5 - Artificial/Induced (no detail); 777 - NA (premenopausal); 888 - Missing/Unknown.",
       "oneOf": [
         {
           "const": 1,
@@ -509,8 +493,8 @@
   "required": [
     "agemenarche",
     "parous",
-    "age_preg1",
     "parity",
+    "age_preg1",
     "age_preg2",
     "age_preg3",
     "age_preg4",
@@ -607,11 +591,10 @@
       ]
     },
     "hrt_use": {
-      "$comment": "Source coding: 0 - Never used hormone replacement therapy; 1 - Current use; 2 - Former use; 3 - Ever used (unknown current or former); 888 - Missing/Unknown.",
       "oneOf": [
         {
           "const": 0,
-          "title": "Never used hormone replacement therapy"
+          "title": "Never used"
         },
         {
           "const": 1,
@@ -631,7 +614,6 @@
       ]
     },
     "hrt_duration": {
-      "$comment": "Lifetime duration in months. 666 - NA (premenopausal); 777 - Never user; 888 - Missing/Unknown.",
       "anyOf": [
         {
           "type": "number",

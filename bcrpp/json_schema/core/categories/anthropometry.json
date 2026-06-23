@@ -1,14 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://epi-schemas.bcrpp/core/categories/anthropometry.json",
+  "$id": "https://raw.githubusercontent.com/jeyabbalas/epi-schemas/refs/heads/main/bcrpp/json_schema/core/categories/anthropometry.json",
   "title": "CORE — Anthropometry",
-  "description": "Adult body-size measurements of the participant. Plausibility bounds are inferred; 888 denotes Missing.",
+  "description": "Adult body-size measurements of the participant. 888 denotes Missing.",
   "type": "object",
   "properties": {
     "height": {
       "title": "Height (cm)",
       "description": "Adult height in cm.",
-      "$comment": "Source coding: Height in cm; 888 - Missing.",
       "anyOf": [
         {
           "type": "number",
@@ -28,7 +27,6 @@
     "weight": {
       "title": "Weight (kg)",
       "description": "Adult weight in kg.",
-      "$comment": "Source coding: Weight in kg; 888 - Missing.",
       "anyOf": [
         {
           "type": "number",
@@ -48,7 +46,6 @@
     "bmi": {
       "title": "Body Mass Index (BMI) (kg/m2)",
       "description": "Adult BMI in kg/m2.",
-      "$comment": "Source coding: BMI in kg/m2; 888 - Missing.",
       "anyOf": [
         {
           "type": "number",
@@ -68,7 +65,6 @@
     "waist": {
       "title": "Waist Circumference (cm)",
       "description": "Adult waist circumference in cm.",
-      "$comment": "Source coding: Waist circumference in cm; 888 - Missing.",
       "anyOf": [
         {
           "type": "number",
@@ -88,7 +84,6 @@
     "hip": {
       "title": "Hip Circumference (cm)",
       "description": "Adult hip circumference in cm.",
-      "$comment": "Source coding: Hip circumference in cm; 888 - Missing.",
       "anyOf": [
         {
           "type": "number",
@@ -108,7 +103,6 @@
     "whr": {
       "title": "Waist to hip ratio",
       "description": "Adult waist-to-hip ratio.",
-      "$comment": "Source coding: Waist-to-hip ratio; 888 - Missing.",
       "anyOf": [
         {
           "type": "number",
@@ -128,7 +122,6 @@
     "bmi_earlyadult": {
       "title": "Body Mass Index (BMI) (kg/m2) age 18-24",
       "description": "BMI in kg/m2 at age 18-24.",
-      "$comment": "Source coding: BMI in kg/m2; 888 - Missing.",
       "anyOf": [
         {
           "type": "number",
